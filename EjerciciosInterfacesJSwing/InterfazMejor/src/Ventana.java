@@ -1,6 +1,8 @@
 
 import java.awt.Color;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -15,14 +17,21 @@ public class Ventana extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Ventana.class.getName());
     
+    private final Color ROSITA = new Color(255,51,102);
+    
     private int x;
     private int y;
+    
+    private String placeholderUser = "Ingrese su nombre de usuario";
+    private String placeholderPassword = "Contraseña";
     
     /**
      * Creates new form Ventana
      */
     public Ventana() {
         initComponents();
+        this.setFocusable(true);
+        this.requestFocusInWindow();
     }
 
     /**
@@ -33,11 +42,26 @@ public class Ventana extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         topBarArrastrable = new javax.swing.JPanel();
         botonCerrar = new javax.swing.JPanel();
         textoBotonCerrar = new javax.swing.JLabel();
         background = new javax.swing.JPanel();
+        loginPanel = new javax.swing.JPanel();
+        logoPanel = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        usuarioYPasswordPanel = new javax.swing.JPanel();
+        IniciarSesionTexto = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        UserField = new javax.swing.JTextField();
+        PasswordText = new javax.swing.JLabel();
+        PasswordField = new javax.swing.JPasswordField();
+        iniciarSesionPanel = new javax.swing.JPanel();
+        IniciarSesionBoton = new javax.swing.JButton();
+        imagenYTituloPanel = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
@@ -88,12 +112,183 @@ public class Ventana extends javax.swing.JFrame {
         getContentPane().add(topBarArrastrable, java.awt.BorderLayout.PAGE_START);
 
         background.setBackground(new java.awt.Color(0, 0, 0));
-        background.setLayout(new java.awt.GridBagLayout());
+        java.awt.GridBagLayout backgroundLayout = new java.awt.GridBagLayout();
+        backgroundLayout.columnWidths = new int[] {460, 340};
+        background.setLayout(backgroundLayout);
+
+        loginPanel.setBackground(new java.awt.Color(0, 0, 0));
+        loginPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 70, 0, 0));
+        loginPanel.setMinimumSize(new java.awt.Dimension(263, 335));
+        loginPanel.setName(""); // NOI18N
+        loginPanel.setPreferredSize(new java.awt.Dimension(80, 60));
+        loginPanel.setLayout(new java.awt.GridBagLayout());
+
+        logoPanel.setBackground(new java.awt.Color(0, 0, 0));
+        logoPanel.setAlignmentX(0.0F);
+        logoPanel.setAlignmentY(0.0F);
+        logoPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        java.awt.FlowLayout flowLayout1 = new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0);
+        flowLayout1.setAlignOnBaseline(true);
+        logoPanel.setLayout(flowLayout1);
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/solo_logo_GP.png"))); // NOI18N
+        jLabel2.setText("jLabel2");
+        jLabel2.setAlignmentY(0.0F);
+        jLabel2.setMaximumSize(new java.awt.Dimension(80, 80));
+        jLabel2.setMinimumSize(new java.awt.Dimension(10, 10));
+        jLabel2.setPreferredSize(new java.awt.Dimension(80, 80));
+        logoPanel.add(jLabel2);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        loginPanel.add(logoPanel, gridBagConstraints);
+
+        usuarioYPasswordPanel.setBackground(new java.awt.Color(0, 0, 0));
+        usuarioYPasswordPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        usuarioYPasswordPanel.setLayout(new java.awt.GridLayout(5, 1, 80, 10));
+
+        IniciarSesionTexto.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        IniciarSesionTexto.setForeground(new java.awt.Color(255, 51, 102));
+        IniciarSesionTexto.setText("INICIAR SESIÓN");
+        IniciarSesionTexto.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        usuarioYPasswordPanel.add(IniciarSesionTexto);
+
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 51, 102));
+        jLabel3.setText("USUARIO");
+        jLabel3.setToolTipText("");
+        jLabel3.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        usuarioYPasswordPanel.add(jLabel3);
+
+        UserField.setBackground(new java.awt.Color(255, 204, 255));
+        UserField.setForeground(new java.awt.Color(102, 102, 102));
+        UserField.setText(placeholderUser);
+        UserField.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        UserField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                UserFieldFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                UserFieldFocusLost(evt);
+            }
+        });
+        UserField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                UserFieldKeyTyped(evt);
+            }
+        });
+        usuarioYPasswordPanel.add(UserField);
+
+        PasswordText.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        PasswordText.setForeground(new java.awt.Color(255, 51, 102));
+        PasswordText.setText("CONTRASEÑA");
+        PasswordText.setToolTipText("");
+        PasswordText.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        usuarioYPasswordPanel.add(PasswordText);
+
+        PasswordField.setBackground(new java.awt.Color(255, 204, 255));
+        PasswordField.setForeground(new java.awt.Color(102, 102, 102));
+        PasswordField.setText(placeholderPassword);
+        PasswordField.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        PasswordField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                PasswordFieldFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                PasswordFieldFocusLost(evt);
+            }
+        });
+        PasswordField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                PasswordFieldKeyTyped(evt);
+            }
+        });
+        usuarioYPasswordPanel.add(PasswordField);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 4.0;
+        loginPanel.add(usuarioYPasswordPanel, gridBagConstraints);
+
+        iniciarSesionPanel.setBackground(new java.awt.Color(0, 0, 0));
+        iniciarSesionPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        iniciarSesionPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 19));
+
+        IniciarSesionBoton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        IniciarSesionBoton.setText("Iniciar sesión");
+        IniciarSesionBoton.setBorder(null);
+        IniciarSesionBoton.setEnabled(false);
+        IniciarSesionBoton.setFocusPainted(false);
+        IniciarSesionBoton.setPreferredSize(new java.awt.Dimension(145, 40));
+        IniciarSesionBoton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                IniciarSesionBotonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                IniciarSesionBotonMouseExited(evt);
+            }
+        });
+        IniciarSesionBoton.addActionListener(this::IniciarSesionBotonActionPerformed);
+        iniciarSesionPanel.add(IniciarSesionBoton);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        loginPanel.add(iniciarSesionPanel, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.6;
+        gridBagConstraints.weighty = 1.0;
+        background.add(loginPanel, gridBagConstraints);
+
+        imagenYTituloPanel.setBackground(new java.awt.Color(0, 0, 0));
+        imagenYTituloPanel.setLayout(new java.awt.GridBagLayout());
+
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 51, 102));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setText("<html>     <p align=\"center\">Gamers<br />Paradise</p> </html>");
+        jLabel4.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        imagenYTituloPanel.add(jLabel4, gridBagConstraints);
+
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 51, 102));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagen_lateral_original.png"))); // NOI18N
+        jLabel1.setToolTipText("");
+        jLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jLabel1.setPreferredSize(new java.awt.Dimension(199, 70));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 9.0;
+        imagenYTituloPanel.add(jLabel1, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        background.add(imagenYTituloPanel, gridBagConstraints);
+
         getContentPane().add(background, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
     private void topBarArrastrableMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_topBarArrastrableMousePressed
         x = evt.getX();
         y = evt.getY();
@@ -117,6 +312,85 @@ public class Ventana extends javax.swing.JFrame {
     private void botonCerrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_botonCerrarMouseExited
         botonCerrar.setBackground(Color.BLACK);
     }//GEN-LAST:event_botonCerrarMouseExited
+
+    private void UserFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_UserFieldKeyTyped
+        comprobarCampos();
+    }//GEN-LAST:event_UserFieldKeyTyped
+
+    private void PasswordFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PasswordFieldKeyTyped
+        comprobarCampos();
+    }//GEN-LAST:event_PasswordFieldKeyTyped
+
+    private void UserFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_UserFieldFocusGained
+        ocultarPlaceholder(UserField, placeholderUser);
+    }//GEN-LAST:event_UserFieldFocusGained
+
+    private void UserFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_UserFieldFocusLost
+        mostrarPlaceholder(UserField, placeholderUser);
+    }//GEN-LAST:event_UserFieldFocusLost
+
+    private void PasswordFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_PasswordFieldFocusGained
+        ocultarPlaceholder(PasswordField, placeholderPassword);
+    }//GEN-LAST:event_PasswordFieldFocusGained
+
+    private void PasswordFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_PasswordFieldFocusLost
+        mostrarPlaceholder(PasswordField, placeholderPassword);
+    }//GEN-LAST:event_PasswordFieldFocusLost
+
+    private void IniciarSesionBotonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IniciarSesionBotonMouseEntered
+        if (IniciarSesionBoton.isEnabled()) {
+            IniciarSesionBoton.setBackground(Color.WHITE);
+            IniciarSesionBoton.setForeground(ROSITA);
+        }
+    }//GEN-LAST:event_IniciarSesionBotonMouseEntered
+
+    private void IniciarSesionBotonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IniciarSesionBotonMouseExited
+        if (IniciarSesionBoton.isEnabled()) {
+            IniciarSesionBoton.setBackground(ROSITA);
+            IniciarSesionBoton.setForeground(Color.WHITE);
+        } else {
+            IniciarSesionBoton.setBackground(Color.GRAY);
+        }
+    }//GEN-LAST:event_IniciarSesionBotonMouseExited
+
+    private void IniciarSesionBotonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IniciarSesionBotonActionPerformed
+        String user = UserField.getText();
+        String password = String.valueOf(PasswordField.getPassword());
+
+        String mensaje = String.format("Datos de login:%nUsuario: %s%nContraseña: %s", user, password);
+        
+        JOptionPane.showMessageDialog(rootPane, mensaje);
+    }//GEN-LAST:event_IniciarSesionBotonActionPerformed
+    
+    private void comprobarCampos() {
+        String valorUser = UserField.getText();
+        String valorPassword = String.valueOf(PasswordField.getPassword());
+        
+        if ((!valorUser.isBlank() && !valorPassword.isBlank()) && (!valorUser.equals(placeholderUser) && !valorPassword.equals(placeholderPassword))) {
+            if (!IniciarSesionBoton.isEnabled()) {
+                IniciarSesionBoton.setEnabled(true);
+                IniciarSesionBoton.setForeground(Color.WHITE);
+                IniciarSesionBoton.setBackground(ROSITA);
+            }
+        } else {
+            IniciarSesionBoton.setEnabled(false);
+            IniciarSesionBoton.setBackground(Color.GRAY);
+        }
+    }
+    
+    private void ocultarPlaceholder(JTextField campo, String placeholder) {
+        if(campo.getText().equals(placeholder)) {
+            campo.setText("");
+            campo.setForeground(Color.BLACK);
+        }
+    }
+    
+    private void mostrarPlaceholder(JTextField campo, String placeholder) {
+        if(campo.getText().isEmpty()) {
+            campo.setText(placeholder);
+            campo.setForeground(Color.GRAY);
+        }
+    }
     
     /**
      * @param args the command line arguments
@@ -144,9 +418,23 @@ public class Ventana extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton IniciarSesionBoton;
+    private javax.swing.JLabel IniciarSesionTexto;
+    private javax.swing.JPasswordField PasswordField;
+    private javax.swing.JLabel PasswordText;
+    private javax.swing.JTextField UserField;
     private javax.swing.JPanel background;
     private javax.swing.JPanel botonCerrar;
+    private javax.swing.JPanel imagenYTituloPanel;
+    private javax.swing.JPanel iniciarSesionPanel;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JPanel loginPanel;
+    private javax.swing.JPanel logoPanel;
     private javax.swing.JLabel textoBotonCerrar;
     private javax.swing.JPanel topBarArrastrable;
+    private javax.swing.JPanel usuarioYPasswordPanel;
     // End of variables declaration//GEN-END:variables
 }
