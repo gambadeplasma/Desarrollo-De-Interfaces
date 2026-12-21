@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package mansionzombiegrafica.ventanas;
-
+import javax.swing.JComboBox;
+import mansionzombiegrafica.clases.Dificultad;
 /**
  *
  * @author Alumno Mañana
@@ -33,7 +34,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         botonJugar = new javax.swing.JButton();
         botonCargarPartida = new javax.swing.JButton();
         botonVerHistorico = new javax.swing.JButton();
-        comboBoxElegirDificultad = new javax.swing.JComboBox<>();
+        comboBoxElegirDificultad = new JComboBox<>(Dificultad.values());
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Mansión Zombie v2 - Inicio");
@@ -46,6 +47,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelFondoInicio.setLayout(panelFondoInicioLayout);
 
         botonJugar.setText("Jugar");
+        botonJugar.setFocusable(false);
         botonJugar.addActionListener(this::botonJugarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -55,6 +57,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelFondoInicio.add(botonJugar, gridBagConstraints);
 
         botonCargarPartida.setText("Cargar Partida");
+        botonCargarPartida.setFocusable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -63,6 +66,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelFondoInicio.add(botonCargarPartida, gridBagConstraints);
 
         botonVerHistorico.setText("Ver Histórico");
+        botonVerHistorico.setFocusable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -70,7 +74,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(10, 20, 10, 20);
         panelFondoInicio.add(botonVerHistorico, gridBagConstraints);
 
-        comboBoxElegirDificultad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FACIL", "MEDIO", "DIFICIL" }));
+        comboBoxElegirDificultad.setFocusable(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -116,7 +120,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton botonCargarPartida;
     private javax.swing.JButton botonJugar;
     private javax.swing.JButton botonVerHistorico;
-    private javax.swing.JComboBox<String> comboBoxElegirDificultad;
+    private javax.swing.JComboBox<Dificultad> comboBoxElegirDificultad;
     private javax.swing.JPanel panelFondoInicio;
     // End of variables declaration//GEN-END:variables
 }

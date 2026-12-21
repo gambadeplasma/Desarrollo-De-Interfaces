@@ -4,6 +4,8 @@
  */
 package mansionzombiegrafica.ventanas;
 
+import java.awt.Frame;
+import mansionzombiegrafica.ventanas.VentanaPrincipal;
 /**
  *
  * @author Alumno Mañana
@@ -38,11 +40,11 @@ public class Partida extends javax.swing.JDialog {
         labelNumZombies = new javax.swing.JLabel();
         textFieldNumHabitacion = new javax.swing.JTextField();
         textFieldNumZombies = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        rellenoIzq1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0));
+        botonLuchar = new javax.swing.JButton();
+        botonCurar = new javax.swing.JButton();
+        botonBuscar = new javax.swing.JButton();
+        botonAvanzar = new javax.swing.JButton();
+        rellenoDcha = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0));
         panelIzq = new javax.swing.JPanel();
         labelPtsVida = new javax.swing.JLabel();
         labelCantProtecciones = new javax.swing.JLabel();
@@ -70,7 +72,7 @@ public class Partida extends javax.swing.JDialog {
         panelInferior.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 25, 5));
 
         botonGuardar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        botonGuardar.setText("Guardar");
+        botonGuardar.setText("GUARDAR");
         botonGuardar.setAlignmentX(0.5F);
         botonGuardar.setMaximumSize(new java.awt.Dimension(120, 50));
         botonGuardar.setMinimumSize(new java.awt.Dimension(120, 50));
@@ -130,59 +132,72 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 30);
         panelDcha.add(textFieldNumZombies, gridBagConstraints);
 
-        jButton1.setText("jButton1");
-        jButton1.setMaximumSize(new java.awt.Dimension(100, 30));
-        jButton1.setMinimumSize(new java.awt.Dimension(100, 30));
-        jButton1.setPreferredSize(new java.awt.Dimension(100, 25));
+        botonLuchar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        botonLuchar.setText("Luchar");
+        botonLuchar.setFocusable(false);
+        botonLuchar.setMaximumSize(new java.awt.Dimension(100, 30));
+        botonLuchar.setMinimumSize(new java.awt.Dimension(100, 30));
+        botonLuchar.setPreferredSize(new java.awt.Dimension(100, 30));
+        botonLuchar.addActionListener(this::botonLucharActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(11, 10, 10, 30);
-        panelDcha.add(jButton1, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(12, 10, 12, 30);
+        panelDcha.add(botonLuchar, gridBagConstraints);
 
-        jButton2.setText("jButton1");
-        jButton2.setMaximumSize(new java.awt.Dimension(100, 30));
-        jButton2.setMinimumSize(new java.awt.Dimension(100, 30));
-        jButton2.setPreferredSize(new java.awt.Dimension(100, 25));
+        botonCurar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        botonCurar.setText("Curarse");
+        botonCurar.setEnabled(false);
+        botonCurar.setFocusable(false);
+        botonCurar.setMaximumSize(new java.awt.Dimension(100, 30));
+        botonCurar.setMinimumSize(new java.awt.Dimension(100, 30));
+        botonCurar.setPreferredSize(new java.awt.Dimension(100, 30));
+        botonCurar.addActionListener(this::botonCurarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(11, 10, 10, 30);
-        panelDcha.add(jButton2, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 12, 30);
+        panelDcha.add(botonCurar, gridBagConstraints);
 
-        jButton3.setText("jButton1");
-        jButton3.setMaximumSize(new java.awt.Dimension(100, 30));
-        jButton3.setMinimumSize(new java.awt.Dimension(100, 30));
-        jButton3.setPreferredSize(new java.awt.Dimension(100, 25));
+        botonBuscar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        botonBuscar.setText("Buscar");
+        botonBuscar.setEnabled(false);
+        botonBuscar.setFocusable(false);
+        botonBuscar.setMaximumSize(new java.awt.Dimension(100, 30));
+        botonBuscar.setMinimumSize(new java.awt.Dimension(100, 30));
+        botonBuscar.setPreferredSize(new java.awt.Dimension(100, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(11, 10, 10, 30);
-        panelDcha.add(jButton3, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 12, 30);
+        panelDcha.add(botonBuscar, gridBagConstraints);
 
-        jButton4.setText("jButton1");
-        jButton4.setMaximumSize(new java.awt.Dimension(100, 30));
-        jButton4.setMinimumSize(new java.awt.Dimension(100, 30));
-        jButton4.setPreferredSize(new java.awt.Dimension(100, 25));
+        botonAvanzar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        botonAvanzar.setText("Avanzar");
+        botonAvanzar.setEnabled(false);
+        botonAvanzar.setFocusable(false);
+        botonAvanzar.setMaximumSize(new java.awt.Dimension(100, 30));
+        botonAvanzar.setMinimumSize(new java.awt.Dimension(100, 30));
+        botonAvanzar.setPreferredSize(new java.awt.Dimension(100, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(11, 10, 10, 30);
-        panelDcha.add(jButton4, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 10, 30);
+        panelDcha.add(botonAvanzar, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.weighty = 1.0;
-        panelDcha.add(rellenoIzq1, gridBagConstraints);
+        panelDcha.add(rellenoDcha, gridBagConstraints);
 
         panelFondoPartida.add(panelDcha, java.awt.BorderLayout.LINE_END);
 
@@ -319,6 +334,15 @@ public class Partida extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void botonCurarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCurarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botonCurarActionPerformed
+
+    private void botonLucharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonLucharActionPerformed
+        Frame VentanaPrincipal = null;
+        new Combate(VentanaPrincipal, true).setVisible(true);
+    }//GEN-LAST:event_botonLucharActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -357,11 +381,11 @@ public class Partida extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton botonAvanzar;
+    private javax.swing.JButton botonBuscar;
+    private javax.swing.JButton botonCurar;
     private javax.swing.JButton botonGuardar;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JButton botonLuchar;
     private javax.swing.JLabel labelCantArmas;
     private javax.swing.JLabel labelCantProtecciones;
     private javax.swing.JLabel labelIntentos;
@@ -373,8 +397,8 @@ public class Partida extends javax.swing.JDialog {
     private javax.swing.JPanel panelFondoPartida;
     private javax.swing.JPanel panelInferior;
     private javax.swing.JPanel panelIzq;
+    private javax.swing.Box.Filler rellenoDcha;
     private javax.swing.Box.Filler rellenoIzq;
-    private javax.swing.Box.Filler rellenoIzq1;
     private javax.swing.JTextField textFieldCantArmas;
     private javax.swing.JTextField textFieldCantProtecciones;
     private javax.swing.JTextField textFieldIntentos;
