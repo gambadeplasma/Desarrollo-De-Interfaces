@@ -4,7 +4,9 @@
  */
 package mansionzombiegrafica.ventanas;
 import javax.swing.JComboBox;
+import javax.swing.JOptionPane;
 import mansionzombiegrafica.clases.Dificultad;
+import mansionzombiegrafica.clases.Habitacion;
 /**
  *
  * @author Alumno Mañana
@@ -58,6 +60,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         botonCargarPartida.setText("Cargar Partida");
         botonCargarPartida.setFocusable(false);
+        botonCargarPartida.addActionListener(this::botonCargarPartidaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -88,8 +91,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void botonJugarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonJugarActionPerformed
-        new Partida(this, true).setVisible(true);
+        Dificultad dificultad = (Dificultad) comboBoxElegirDificultad.getSelectedItem();
+        Habitacion habitacion = new Habitacion(dificultad);
+        new Partida(this, true, habitacion).setVisible(true);
     }//GEN-LAST:event_botonJugarActionPerformed
+
+    private void botonCargarPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCargarPartidaActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "No existe ningún archivo de guardado.", "Aviso Carga", 1);
+    }//GEN-LAST:event_botonCargarPartidaActionPerformed
 
     /**
      * @param args the command line arguments

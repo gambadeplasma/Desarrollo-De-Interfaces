@@ -42,4 +42,12 @@ public class Superviviente extends Personaje {
     public void sumaArma() {
         armas++;
     }
+
+    public int getArmas() {
+        return armas;
+    }
+
+    public int getProtecciones() {
+        return protecciones;
+    }
 }

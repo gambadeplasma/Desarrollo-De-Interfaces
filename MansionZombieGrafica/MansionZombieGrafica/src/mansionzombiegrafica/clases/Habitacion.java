@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class Habitacion {
 
-    private final int maxHabitaciones;
+    private int maxHabitaciones = 0;
     private int numHabitacion;
     private int intentosBusqueda;
     private int numZombies;
@@ -12,13 +12,21 @@ public class Habitacion {
     private final Superviviente superviviente;
 
 
-    public Habitacion(int dificultad) {
-        this.maxHabitaciones = 5 * dificultad;
+    public Habitacion(Dificultad dificultad) {
+                 
+        switch (dificultad) {
+            case FACIL -> maxHabitaciones = 5;
+            case MEDIO -> maxHabitaciones = 7;
+            case DIFICIL -> maxHabitaciones = 10;
+            default -> throw new IllegalArgumentException("Dificultad desconocida: " + dificultad);
+        }
+        
         this.numHabitacion = 1;
         this.intentosBusqueda = 3;
         this.numZombies = 1;
-        this.zombie = nuevoZombie();
-        this.superviviente = new Superviviente();
+        this.zombie = new Zombie();
+        this.superviviente = new Superviviente();        
+        
     }
 
     private Zombie nuevoZombie() {
