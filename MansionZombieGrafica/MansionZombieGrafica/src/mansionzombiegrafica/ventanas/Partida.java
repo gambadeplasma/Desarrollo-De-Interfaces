@@ -32,6 +32,7 @@ public class Partida extends javax.swing.JDialog {
         textFieldCantProtecciones.setText(String.valueOf(superviviente.getProtecciones()));
         textFieldCantArmas.setText(String.valueOf(superviviente.getArmas()));
         textFieldTieneBotiquin.setText(superviviente.tieneBotiquin() ? "Sí" : "No");
+        botonLuchar.setEnabled(habitacion.getNumZombies() > 0);
     }
     
     @SuppressWarnings("unchecked")
@@ -346,8 +347,7 @@ public class Partida extends javax.swing.JDialog {
     }//GEN-LAST:event_botonCurarActionPerformed
 
     private void botonLucharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonLucharActionPerformed
-        Frame VentanaPrincipal = null;
-        new Combate(VentanaPrincipal, true).setVisible(true);
+        new Combate(this, true, habitacion).setVisible(true);
     }//GEN-LAST:event_botonLucharActionPerformed
 
     public static void main(String args[]) {

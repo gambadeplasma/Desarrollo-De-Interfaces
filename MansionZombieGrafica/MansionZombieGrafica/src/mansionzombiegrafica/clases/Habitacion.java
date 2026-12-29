@@ -8,7 +8,7 @@ public class Habitacion {
     private int numHabitacion;
     private int intentosBusqueda;
     private int numZombies;
-    private final Zombie zombie;
+    private Zombie zombie;
     private final Superviviente superviviente;
 
 
@@ -79,34 +79,38 @@ public class Habitacion {
         return rand.nextInt(100) + 1;
     }
 
-    public void combate() {
+    public String turnoCombate(int numTurno) {
 
-        int turno = 1;
+        StringBuilder texto = new StringBuilder();
+        texto.append(">> TURNO ").append(numTurno).append(" <<\n");
 
-        while(zombie.getPtsVida() > 0 || superviviente.getPtsVida() > 0) {
+        int ataqueSuperviviente = superviviente.atacar();
+        zombie.setPtsVida(zombie.getPtsVida() - ataqueSuperviviente);
+        texto.append("> El superviviente ataca con valor ").append(ataqueSuperviviente).append(".\n");
 
-            int ataqueJugador = superviviente.getPtsAtaque();
-            int ataqueZombie = zombie.getPtsAtaque();
+        if (zombie.getPtsVida() > 0) {
 
-            System.out.println("<<TURNO " + turno + ">>");
+            int ataqueZombie = zombie.atacar();
+            superviviente.setPtsVida(superviviente.getPtsVida() - ataqueZombie);
+            texto.append("> El zombie ataca con valor ").append(ataqueZombie).append(".\n");
 
-            zombie.setPtsVida(zombie.getPtsVida() - ataqueJugador);
-            System.out.println("El zombie recibe " + ataqueJugador + " puntos de daño.");
-
-            if (zombie.getPtsVida() > 0) {
-
-                superviviente.setPtsVida(superviviente.getPtsVida() - ataqueZombie);
-                System.out.println("Recibes " + ataqueZombie + " puntos de daño.");
-                turno++;
-
-            } else {
-                System.out.println("El zombie ha sido derrotado en el turno " + turno + ".");
+        } else {
+            if (numZombies > 0) {
                 numZombies--;
             }
+            texto.append("El zombie ha sido derrotado.\n");
+        }
 
-            if (superviviente.getPtsVida() <= 0) {
-                System.out.println("GAME OVER.");
-            }
+        if (superviviente.getPtsVida() <= 0) {
+            texto.append("GAME OVER.\n");
+        }
+
+        return texto.toString();
+    }
+
+    public void siguienteZombie() {
+        if (numZombies > 0) {
+            this.zombie = new Zombie();
         }
     }
 

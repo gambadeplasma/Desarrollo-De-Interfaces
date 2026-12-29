@@ -4,6 +4,11 @@
  */
 package mansionzombiegrafica.ventanas;
 
+import mansionzombiegrafica.clases.Dificultad;
+import mansionzombiegrafica.clases.Habitacion;
+import mansionzombiegrafica.clases.Superviviente;
+import mansionzombiegrafica.clases.Zombie;
+
 /**
  *
  * @author Alumno Mañana
@@ -12,12 +17,37 @@ public class Combate extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Combate.class.getName());
 
+    private final Habitacion habitacion;
+    private final Partida partida;
+    private int turno = 1;
+
     /**
      * Creates new form Combate
      */
     public Combate(java.awt.Frame parent, boolean modal) {
+        this(parent, null, modal, new Habitacion(Dificultad.FACIL));
+    }
+
+    public Combate(Partida parent, boolean modal, Habitacion habitacion) {
         super(parent, modal);
+        this.partida = parent;
+        this.habitacion = habitacion;
+        inicializar();
+    }
+
+    private Combate(java.awt.Frame parent, Partida partida, boolean modal, Habitacion habitacion) {
+        super(parent, modal);
+        this.partida = partida;
+        this.habitacion = habitacion;
+        inicializar();
+    }
+
+    private void inicializar() {
         initComponents();
+        botonLuchar.addActionListener(this::botonLucharActionPerformed);
+        botonTerminar.addActionListener(this::botonTerminarActionPerformed);
+        botonTerminar.setEnabled(false);
+        actualizarDatos();
     }
 
     /**
@@ -40,12 +70,12 @@ public class Combate extends javax.swing.JDialog {
         textFieldAtaqueJugador = new javax.swing.JTextField();
         labelAtaqueZombie = new javax.swing.JLabel();
         textFieldAtaqueZombie = new javax.swing.JTextField();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        scrollPaneTextAreaTurnos = new javax.swing.JScrollPane();
+        textAreaTurnos = new javax.swing.JTextArea();
         panelDcha = new javax.swing.JPanel();
         botonLuchar = new javax.swing.JButton();
         botonTerminar = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        labelImagen = new javax.swing.JLabel();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -66,7 +96,6 @@ public class Combate extends javax.swing.JDialog {
         textFieldVidaJugador.setEditable(false);
         textFieldVidaJugador.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         textFieldVidaJugador.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        textFieldVidaJugador.setText("20");
         textFieldVidaJugador.setToolTipText("");
         textFieldVidaJugador.setFocusable(false);
         textFieldVidaJugador.setMaximumSize(new java.awt.Dimension(65, 35));
@@ -92,7 +121,6 @@ public class Combate extends javax.swing.JDialog {
         textFieldVidaZombie.setEditable(false);
         textFieldVidaZombie.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         textFieldVidaZombie.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        textFieldVidaZombie.setText("2");
         textFieldVidaZombie.setToolTipText("");
         textFieldVidaZombie.setFocusable(false);
         textFieldVidaZombie.setMaximumSize(new java.awt.Dimension(65, 35));
@@ -106,7 +134,7 @@ public class Combate extends javax.swing.JDialog {
         panelIzq.add(textFieldVidaZombie, gridBagConstraints);
 
         labelAtaqueJugador.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        labelAtaqueJugador.setText("Jugador PV:");
+        labelAtaqueJugador.setText("Jugador ATK:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -117,7 +145,6 @@ public class Combate extends javax.swing.JDialog {
         textFieldAtaqueJugador.setEditable(false);
         textFieldAtaqueJugador.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         textFieldAtaqueJugador.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        textFieldAtaqueJugador.setText("4");
         textFieldAtaqueJugador.setToolTipText("");
         textFieldAtaqueJugador.setFocusable(false);
         textFieldAtaqueJugador.setMaximumSize(new java.awt.Dimension(65, 35));
@@ -132,7 +159,7 @@ public class Combate extends javax.swing.JDialog {
         panelIzq.add(textFieldAtaqueJugador, gridBagConstraints);
 
         labelAtaqueZombie.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        labelAtaqueZombie.setText("Zombie PV:");
+        labelAtaqueZombie.setText("Zombie ATK:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -143,7 +170,6 @@ public class Combate extends javax.swing.JDialog {
         textFieldAtaqueZombie.setEditable(false);
         textFieldAtaqueZombie.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         textFieldAtaqueZombie.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        textFieldAtaqueZombie.setText("2");
         textFieldAtaqueZombie.setToolTipText("");
         textFieldAtaqueZombie.setFocusable(false);
         textFieldAtaqueZombie.setMaximumSize(new java.awt.Dimension(65, 35));
@@ -156,14 +182,14 @@ public class Combate extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(30, 10, 10, 10);
         panelIzq.add(textFieldAtaqueZombie, gridBagConstraints);
 
-        jScrollPane1.setFocusable(false);
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(234, 300));
+        scrollPaneTextAreaTurnos.setFocusable(false);
+        scrollPaneTextAreaTurnos.setPreferredSize(new java.awt.Dimension(234, 300));
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jTextArea1.setFocusable(false);
-        jTextArea1.setVerifyInputWhenFocusTarget(false);
-        jScrollPane1.setViewportView(jTextArea1);
+        textAreaTurnos.setColumns(20);
+        textAreaTurnos.setRows(5);
+        textAreaTurnos.setFocusable(false);
+        textAreaTurnos.setVerifyInputWhenFocusTarget(false);
+        scrollPaneTextAreaTurnos.setViewportView(textAreaTurnos);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -172,7 +198,7 @@ public class Combate extends javax.swing.JDialog {
         gridBagConstraints.gridheight = java.awt.GridBagConstraints.RELATIVE;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.insets = new java.awt.Insets(20, 30, 10, 10);
-        panelIzq.add(jScrollPane1, gridBagConstraints);
+        panelIzq.add(scrollPaneTextAreaTurnos, gridBagConstraints);
 
         panelFondoCombate.add(panelIzq, java.awt.BorderLayout.LINE_START);
 
@@ -207,15 +233,13 @@ public class Combate extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 50, 0);
         panelDcha.add(botonTerminar, gridBagConstraints);
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("*imagen*");
-        jLabel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jLabel1.setPreferredSize(new java.awt.Dimension(100, 100));
+        labelImagen.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        labelImagen.setPreferredSize(new java.awt.Dimension(100, 100));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.insets = new java.awt.Insets(0, 100, 20, 0);
-        panelDcha.add(jLabel1, gridBagConstraints);
+        panelDcha.add(labelImagen, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -228,6 +252,57 @@ public class Combate extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void actualizarDatos() {
+        Superviviente superviviente = habitacion.getSuperviviente();
+        Zombie zombie = habitacion.getZombie();
+        textFieldVidaJugador.setText(String.valueOf(superviviente.getPtsVida()));
+        textFieldVidaZombie.setText(String.valueOf(zombie.getPtsVida()));
+        textFieldAtaqueJugador.setText(String.valueOf(superviviente.getPtsAtaque() + superviviente.getArmas()));
+        textFieldAtaqueZombie.setText(String.valueOf(zombie.getPtsAtaque()));
+    }
+
+    private void mostrarImagen(String rutaImagen) {
+        java.net.URL urlImagen = getClass().getResource(rutaImagen);
+        if (urlImagen == null) {
+            return;
+        }
+        java.awt.Dimension tamanno = labelImagen.getPreferredSize();
+        java.awt.Image imagenEscalada = new javax.swing.ImageIcon(urlImagen)
+                .getImage()
+                .getScaledInstance(tamanno.width, tamanno.height, java.awt.Image.SCALE_SMOOTH);
+        labelImagen.setIcon(new javax.swing.ImageIcon(imagenEscalada));
+    }
+
+    private void botonLucharActionPerformed(java.awt.event.ActionEvent evt) {
+        textAreaTurnos.append(habitacion.turnoCombate(turno++));
+        textAreaTurnos.setCaretPosition(textAreaTurnos.getDocument().getLength());
+        actualizarDatos();
+
+        if (habitacion.getSuperviviente().getPtsVida() <= 0 || habitacion.getZombie().getPtsVida() <= 0) {
+            botonLuchar.setEnabled(false);
+            botonTerminar.setEnabled(true);
+            String rutaImagen = habitacion.getSuperviviente().getPtsVida() <= 0
+                    ? "/mansionzombiegrafica/imagenes/derrota.png"
+                    : "/mansionzombiegrafica/imagenes/victoria.png";
+            mostrarImagen(rutaImagen);
+        }
+    }
+
+    private void botonTerminarActionPerformed(java.awt.event.ActionEvent evt) {
+        if (habitacion.getSuperviviente().getPtsVida() <= 0) {
+            dispose();
+            if (partida != null) {
+                partida.dispose();
+            }
+        } else {
+            habitacion.siguienteZombie();
+            dispose();
+            if (partida != null) {
+                partida.actualizarDatos();
+            }
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -270,16 +345,16 @@ public class Combate extends javax.swing.JDialog {
     private javax.swing.JButton botonLuchar;
     private javax.swing.JButton botonTerminar;
     private javax.swing.Box.Filler filler1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel labelAtaqueJugador;
     private javax.swing.JLabel labelAtaqueZombie;
+    private javax.swing.JLabel labelImagen;
     private javax.swing.JLabel labelVidaJugador;
     private javax.swing.JLabel labelVidaZombie;
     private javax.swing.JPanel panelDcha;
     private javax.swing.JPanel panelFondoCombate;
     private javax.swing.JPanel panelIzq;
+    private javax.swing.JScrollPane scrollPaneTextAreaTurnos;
+    private javax.swing.JTextArea textAreaTurnos;
     private javax.swing.JTextField textFieldAtaqueJugador;
     private javax.swing.JTextField textFieldAtaqueZombie;
     private javax.swing.JTextField textFieldVidaJugador;
