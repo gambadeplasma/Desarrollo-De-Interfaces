@@ -44,6 +44,8 @@ public class Combate extends javax.swing.JDialog {
 
     private void inicializar() {
         initComponents();
+        FondoImagen.aplicar(panelFondoCombate, "/mansionzombiegrafica/imagenes/combate.png",
+                java.awt.BorderLayout.CENTER);
         botonLuchar.addActionListener(this::botonLucharActionPerformed);
         botonTerminar.addActionListener(this::botonTerminarActionPerformed);
         botonTerminar.setEnabled(false);

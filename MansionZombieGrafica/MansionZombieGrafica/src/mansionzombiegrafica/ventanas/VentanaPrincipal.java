@@ -20,6 +20,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        java.awt.GridBagConstraints fondoConstraints = new java.awt.GridBagConstraints();
+        fondoConstraints.gridx = 0;
+        fondoConstraints.gridy = 0;
+        fondoConstraints.gridwidth = 2;
+        fondoConstraints.gridheight = 3;
+        fondoConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        FondoImagen.aplicar(panelFondoInicio, "/mansionzombiegrafica/imagenes/menu.png", fondoConstraints);
     }
 
     /**

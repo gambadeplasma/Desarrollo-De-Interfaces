@@ -19,6 +19,9 @@ public class Partida extends javax.swing.JDialog {
         super(parent, modal);
         this.habitacion = habitacion;
         initComponents();
+        ponerLabelsBlancos(this);
+        FondoImagen.aplicar(panelFondoPartida, "/mansionzombiegrafica/imagenes/habitacion.png",
+                java.awt.BorderLayout.CENTER);
         botonBuscar.addActionListener(this::botonBuscarActionPerformed);
         botonAvanzar.addActionListener(this::botonAvanzarActionPerformed);
         actualizarDatos();
@@ -41,6 +44,16 @@ public class Partida extends javax.swing.JDialog {
         botonAvanzar.setEnabled(salaDespejada);
         botonAvanzar.setText(salaDespejada && habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()
                 ? "Escapar" : "Avanzar");
+    }
+
+    private static void ponerLabelsBlancos(java.awt.Container contenedor) {
+        for (java.awt.Component componente : contenedor.getComponents()) {
+            if (componente instanceof javax.swing.JLabel label) {
+                label.setForeground(java.awt.Color.WHITE);
+            } else if (componente instanceof java.awt.Container hijo) {
+                ponerLabelsBlancos(hijo);
+            }
+        }
     }
     
     @SuppressWarnings("unchecked")
@@ -99,6 +112,7 @@ public class Partida extends javax.swing.JDialog {
 
         panelDcha.setLayout(new java.awt.GridBagLayout());
 
+        labelNumHabitacion.setBackground(new java.awt.Color(204, 204, 204));
         labelNumHabitacion.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelNumHabitacion.setText("Habitación (MAX 5):");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -108,6 +122,7 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(30, 10, 10, 10);
         panelDcha.add(labelNumHabitacion, gridBagConstraints);
 
+        labelNumZombies.setBackground(new java.awt.Color(204, 204, 204));
         labelNumZombies.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelNumZombies.setText("Zombies:");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -219,6 +234,7 @@ public class Partida extends javax.swing.JDialog {
 
         panelIzq.setLayout(new java.awt.GridBagLayout());
 
+        labelPtsVida.setBackground(new java.awt.Color(204, 204, 204));
         labelPtsVida.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelPtsVida.setText("Puntos de vida:");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -228,6 +244,7 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(30, 30, 10, 10);
         panelIzq.add(labelPtsVida, gridBagConstraints);
 
+        labelCantProtecciones.setBackground(new java.awt.Color(204, 204, 204));
         labelCantProtecciones.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelCantProtecciones.setText("Cantidad protecciones:");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -237,6 +254,7 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(15, 30, 10, 10);
         panelIzq.add(labelCantProtecciones, gridBagConstraints);
 
+        labelCantArmas.setBackground(new java.awt.Color(204, 204, 204));
         labelCantArmas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelCantArmas.setText("Cantidad armas:");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -246,6 +264,7 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(15, 30, 10, 10);
         panelIzq.add(labelCantArmas, gridBagConstraints);
 
+        labelTieneBotiquin.setBackground(new java.awt.Color(204, 204, 204));
         labelTieneBotiquin.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelTieneBotiquin.setText("¿Botiquín?");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -255,6 +274,7 @@ public class Partida extends javax.swing.JDialog {
         gridBagConstraints.insets = new java.awt.Insets(15, 30, 10, 10);
         panelIzq.add(labelTieneBotiquin, gridBagConstraints);
 
+        labelIntentos.setBackground(new java.awt.Color(204, 204, 204));
         labelIntentos.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         labelIntentos.setText("Intentos:");
         gridBagConstraints = new java.awt.GridBagConstraints();

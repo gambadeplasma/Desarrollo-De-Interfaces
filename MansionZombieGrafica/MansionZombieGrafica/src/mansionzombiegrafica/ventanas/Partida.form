@@ -96,8 +96,14 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="labelNumHabitacion">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Habitaci&#xf3;n (MAX 5):"/>
               </Properties>
@@ -109,8 +115,14 @@
             </Component>
             <Component class="javax.swing.JLabel" name="labelNumZombies">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Zombies:"/>
               </Properties>
@@ -294,8 +306,14 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="labelPtsVida">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Puntos de vida:"/>
               </Properties>
@@ -307,8 +325,14 @@
             </Component>
             <Component class="javax.swing.JLabel" name="labelCantProtecciones">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Cantidad protecciones:"/>
               </Properties>
@@ -320,8 +344,14 @@
             </Component>
             <Component class="javax.swing.JLabel" name="labelCantArmas">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Cantidad armas:"/>
               </Properties>
@@ -333,8 +363,14 @@
             </Component>
             <Component class="javax.swing.JLabel" name="labelTieneBotiquin">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="&#xbf;Botiqu&#xed;n?"/>
               </Properties>
@@ -346,8 +382,14 @@
             </Component>
             <Component class="javax.swing.JLabel" name="labelIntentos">
               <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="24" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color argb="-1" blue="255" green="255" red="255"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Intentos:"/>
               </Properties>
