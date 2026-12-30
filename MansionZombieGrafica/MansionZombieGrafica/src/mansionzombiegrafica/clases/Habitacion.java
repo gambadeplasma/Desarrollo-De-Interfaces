@@ -4,6 +4,18 @@ import java.util.Random;
 
 public class Habitacion {
 
+    public enum ResultadoBusqueda {
+        RUIDO_NADA,
+        RUIDO_UN_ZOMBIE,
+        RUIDO_DOS_ZOMBIES,
+        BOTIQUIN,
+        BOTIQUIN_DUPLICADO,
+        PROTECCION,
+        ARMA,
+        SIN_INTENTOS
+    }
+
+    private final Random random = new Random();
     private int maxHabitaciones = 0;
     private int numHabitacion;
     private int intentosBusqueda;
@@ -31,52 +43,60 @@ public class Habitacion {
 
     private Zombie nuevoZombie() {
         numZombies++;
-        return new Zombie();
+        if (zombie == null || zombie.getPtsVida() <= 0) {
+            zombie = new Zombie();
+        }
+        return zombie;
     }
 
-    public void resultadoBusqueda(int result) {
+    public ResultadoBusqueda buscar() {
+        if (intentosBusqueda <= 0) {
+            return ResultadoBusqueda.SIN_INTENTOS;
+        }
+        intentosBusqueda--;
+        return resultadoBusqueda(random.nextInt(100) + 1);
+    }
+
+    public ResultadoBusqueda resultadoBusqueda(int result) {
 
         if (result <= 75) {
             int ruido = hacerRuido();
 
             if(ruido <= 40) {
-                System.out.println("No ha pasado nada...");
+                return ResultadoBusqueda.RUIDO_NADA;
             } else if(ruido <= 80) {
-                System.out.println("Aparece un zombie.");
                 nuevoZombie();
+                return ResultadoBusqueda.RUIDO_UN_ZOMBIE;
             } else {
-                System.out.println("Aparecen dos zombies.");
                 nuevoZombie();
                 nuevoZombie();
+                return ResultadoBusqueda.RUIDO_DOS_ZOMBIES;
             }
 
         } else if (result <= 90) {
 
             if (superviviente.tieneBotiquin()) {
-                System.out.println("Ya tienes un botiquín.");
+                return ResultadoBusqueda.BOTIQUIN_DUPLICADO;
             } else {
-                System.out.println("Has encontrado un botiquín.");
                 superviviente.setBotiquin(true);
+                return ResultadoBusqueda.BOTIQUIN;
             }
 
         } else if (result <= 95) {
 
-            System.out.println("Has encontrado una protección.");
             superviviente.sumaProteccion();
+            return ResultadoBusqueda.PROTECCION;
 
         } else {
 
-            System.out.println("Has encontrado un arma.");
             superviviente.sumaArma();
+            return ResultadoBusqueda.ARMA;
         }
 
     }
 
     public int hacerRuido() {
-
-        Random rand = new Random();
-
-        return rand.nextInt(100) + 1;
+        return random.nextInt(100) + 1;
     }
 
     public String turnoCombate(int numTurno) {
@@ -85,7 +105,7 @@ public class Habitacion {
         texto.append(">> TURNO ").append(numTurno).append(" <<\n");
 
         int ataqueSuperviviente = superviviente.atacar();
-        zombie.setPtsVida(zombie.getPtsVida() - ataqueSuperviviente);
+        zombie.setPtsVida(Math.max(zombie.getPtsVida() - ataqueSuperviviente, 0));
         texto.append("> El superviviente ataca con valor ").append(ataqueSuperviviente).append(".\n");
 
         if (zombie.getPtsVida() > 0) {

@@ -19,6 +19,8 @@ public class Partida extends javax.swing.JDialog {
         super(parent, modal);
         this.habitacion = habitacion;
         initComponents();
+        botonBuscar.addActionListener(this::botonBuscarActionPerformed);
+        botonAvanzar.addActionListener(this::botonAvanzarActionPerformed);
         actualizarDatos();
     }
 
@@ -32,7 +34,13 @@ public class Partida extends javax.swing.JDialog {
         textFieldCantProtecciones.setText(String.valueOf(superviviente.getProtecciones()));
         textFieldCantArmas.setText(String.valueOf(superviviente.getArmas()));
         textFieldTieneBotiquin.setText(superviviente.tieneBotiquin() ? "Sí" : "No");
-        botonLuchar.setEnabled(habitacion.getNumZombies() > 0);
+        boolean salaDespejada = habitacion.getNumZombies() == 0;
+        botonLuchar.setEnabled(!salaDespejada);
+        botonCurar.setEnabled(superviviente.tieneBotiquin());
+        botonBuscar.setEnabled(salaDespejada && habitacion.getIntentosBusqueda() > 0);
+        botonAvanzar.setEnabled(salaDespejada);
+        botonAvanzar.setText(salaDespejada && habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()
+                ? "Escapar" : "Avanzar");
     }
     
     @SuppressWarnings("unchecked")
@@ -343,12 +351,52 @@ public class Partida extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void botonCurarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCurarActionPerformed
-        // TODO add your handling code here:
+        habitacion.curarse();
+        actualizarDatos();
     }//GEN-LAST:event_botonCurarActionPerformed
 
     private void botonLucharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonLucharActionPerformed
         new Combate(this, true, habitacion).setVisible(true);
     }//GEN-LAST:event_botonLucharActionPerformed
+
+    private void botonBuscarActionPerformed(java.awt.event.ActionEvent evt) {
+        switch (habitacion.buscar()) {
+            case RUIDO_NADA ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has hecho ruido!\nNo ha pasado nada...", "Resultado Ruido", 3);
+            case RUIDO_UN_ZOMBIE ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has hecho ruido!\nHas llamado a 1 zombie", "Resultado Ruido", 2);
+            case RUIDO_DOS_ZOMBIES ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has hecho ruido!\nHas llamado a 2 zombies", "Resultado Ruido", 0);
+            case BOTIQUIN ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has encontrado un botiquín!", "Resultado Búsqueda", 1);
+            case BOTIQUIN_DUPLICADO ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "Has encontrado un botiquín pero tus débiles manos solo pueden llevar uno a la vez...",
+                        "Resultado Búsqueda", 2);
+            case PROTECCION ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has encontrado una protección!", "Resultado Búsqueda", 1);
+            case ARMA ->
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "¡Has encontrado un nuevo arma!", "Resultado Búsqueda", 1);
+            case SIN_INTENTOS -> {
+            }
+        }
+        actualizarDatos();
+    }
+
+    private void botonAvanzarActionPerformed(java.awt.event.ActionEvent evt) {
+        if (habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()) {
+            dispose();
+        } else {
+            habitacion.avanzarHabitacion();
+            actualizarDatos();
+        }
+    }
 
     public static void main(String args[]) {
 

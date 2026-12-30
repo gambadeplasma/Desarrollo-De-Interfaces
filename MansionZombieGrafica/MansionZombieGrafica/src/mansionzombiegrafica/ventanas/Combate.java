@@ -257,7 +257,7 @@ public class Combate extends javax.swing.JDialog {
         Superviviente superviviente = habitacion.getSuperviviente();
         Zombie zombie = habitacion.getZombie();
         textFieldVidaJugador.setText(String.valueOf(superviviente.getPtsVida()));
-        textFieldVidaZombie.setText(String.valueOf(zombie.getPtsVida()));
+        textFieldVidaZombie.setText(String.valueOf(Math.max(zombie.getPtsVida(), 0)));
         textFieldAtaqueJugador.setText(String.valueOf(superviviente.getPtsAtaque() + superviviente.getArmas()));
         textFieldAtaqueZombie.setText(String.valueOf(zombie.getPtsAtaque()));
     }
