@@ -36,7 +36,7 @@ public class Habitacion {
         this.numHabitacion = 1;
         this.intentosBusqueda = 3;
         this.numZombies = 1;
-        this.zombie = new Zombie();
+        this.zombie = new Zombie(numHabitacion);
         this.superviviente = new Superviviente();        
         
     }
@@ -44,7 +44,7 @@ public class Habitacion {
     private Zombie nuevoZombie() {
         numZombies++;
         if (zombie == null || zombie.getPtsVida() <= 0) {
-            zombie = new Zombie();
+            zombie = new Zombie(numHabitacion);
         }
         return zombie;
     }
@@ -111,7 +111,7 @@ public class Habitacion {
         if (zombie.getPtsVida() > 0) {
 
             int ataqueZombie = zombie.atacar();
-            superviviente.setPtsVida(superviviente.getPtsVida() - ataqueZombie);
+            superviviente.setPtsVida(Math.max(superviviente.getPtsVida() - ataqueZombie, 0));
             texto.append("> El zombie ataca con valor ").append(ataqueZombie).append(".\n");
 
         } else {
@@ -130,7 +130,7 @@ public class Habitacion {
 
     public void siguienteZombie() {
         if (numZombies > 0) {
-            this.zombie = new Zombie();
+            this.zombie = new Zombie(numHabitacion);
         }
     }
 
@@ -138,7 +138,8 @@ public class Habitacion {
 
         numHabitacion++;
         intentosBusqueda = 3;
-        nuevoZombie();
+        numZombies++;
+        zombie = new Zombie(numHabitacion);
     }
 
     public void curarse() {

@@ -33,7 +33,7 @@ public class Partida extends javax.swing.JDialog {
         textFieldNumHabitacion.setText(String.valueOf(habitacion.getNumHabitacion()));
         textFieldNumZombies.setText(String.valueOf(habitacion.getNumZombies()));
         textFieldIntentos.setText(String.valueOf(habitacion.getIntentosBusqueda()));
-        textFieldPtsVida.setText(String.valueOf(superviviente.getPtsVida()));
+        textFieldPtsVida.setText(String.valueOf(Math.max(superviviente.getPtsVida(), 0)));
         textFieldCantProtecciones.setText(String.valueOf(superviviente.getProtecciones()));
         textFieldCantArmas.setText(String.valueOf(superviviente.getArmas()));
         textFieldTieneBotiquin.setText(superviviente.tieneBotiquin() ? "Sí" : "No");
