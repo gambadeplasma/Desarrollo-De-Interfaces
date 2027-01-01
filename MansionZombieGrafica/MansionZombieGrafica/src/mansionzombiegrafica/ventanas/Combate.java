@@ -283,11 +283,16 @@ public class Combate extends javax.swing.JDialog {
 
         if (habitacion.getSuperviviente().getPtsVida() <= 0 || habitacion.getZombie().getPtsVida() <= 0) {
             botonLuchar.setEnabled(false);
-            botonTerminar.setEnabled(true);
-            String rutaImagen = habitacion.getSuperviviente().getPtsVida() <= 0
-                    ? "/mansionzombiegrafica/imagenes/derrota.png"
-                    : "/mansionzombiegrafica/imagenes/victoria.png";
-            mostrarImagen(rutaImagen);
+            if (habitacion.getSuperviviente().getPtsVida() <= 0) {
+                botonTerminar.setEnabled(false);
+                mostrarImagen("/mansionzombiegrafica/imagenes/derrota.png");
+                if (partida != null) {
+                    partida.finalizarPartida(false, this);
+                }
+            } else {
+                botonTerminar.setEnabled(true);
+                mostrarImagen("/mansionzombiegrafica/imagenes/victoria.png");
+            }
         }
     }
 
@@ -295,7 +300,7 @@ public class Combate extends javax.swing.JDialog {
         if (habitacion.getSuperviviente().getPtsVida() <= 0) {
             dispose();
             if (partida != null) {
-                partida.finalizarPartida();
+                partida.finalizarPartida(false, this);
             }
         } else {
             habitacion.siguienteZombie();

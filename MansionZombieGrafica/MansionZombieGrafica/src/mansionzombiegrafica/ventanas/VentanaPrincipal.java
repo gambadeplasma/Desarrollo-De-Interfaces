@@ -7,6 +7,7 @@ import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import mansionzombiegrafica.clases.Dificultad;
 import mansionzombiegrafica.clases.Habitacion;
+import mansionzombiegrafica.clases.HistoricoPartidas;
 import mansionzombiegrafica.clases.PartidaGuardada;
 /**
  *
@@ -21,6 +22,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        inicializarArchivos();
         java.awt.GridBagConstraints fondoConstraints = new java.awt.GridBagConstraints();
         fondoConstraints.gridx = 0;
         fondoConstraints.gridy = 0;
@@ -28,6 +30,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         fondoConstraints.gridheight = 3;
         fondoConstraints.fill = java.awt.GridBagConstraints.BOTH;
         FondoImagen.aplicar(panelFondoInicio, "/mansionzombiegrafica/imagenes/menu.png", fondoConstraints);
+    }
+
+    private void inicializarArchivos() {
+        try {
+            PartidaGuardada.crearSiNoExiste();
+            HistoricoPartidas.crearSiNoExiste();
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudieron inicializar los archivos del juego", ex);
+            JOptionPane.showMessageDialog(rootPane,
+                    "No se han podido inicializar los archivos del juego.", "Error Archivos", 0);
+        }
     }
 
     /**
@@ -78,6 +91,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         botonVerHistorico.setText("Ver Histórico");
         botonVerHistorico.setFocusable(false);
+        botonVerHistorico.addActionListener(this::botonVerHistoricoActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -117,6 +131,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "No se ha podido cargar la partida.", "Error Carga", 0);
         }
     }//GEN-LAST:event_botonCargarPartidaActionPerformed
+
+    private void botonVerHistoricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonVerHistoricoActionPerformed
+        new Historico(this, true).setVisible(true);
+    }//GEN-LAST:event_botonVerHistoricoActionPerformed
 
     /**
      * @param args the command line arguments

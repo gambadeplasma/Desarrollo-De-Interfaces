@@ -15,8 +15,18 @@ public final class PartidaGuardada {
     private PartidaGuardada() {
     }
 
+    public static void crearSiNoExiste() throws IOException {
+        if (!Files.exists(ARCHIVO)) {
+            Files.createFile(ARCHIVO);
+        }
+    }
+
     public static boolean existeArchivo() {
-        return Files.isRegularFile(ARCHIVO);
+        try {
+            return Files.isRegularFile(ARCHIVO) && Files.size(ARCHIVO) > 0;
+        } catch (IOException ex) {
+            return false;
+        }
     }
 
     public static void guardar(Habitacion habitacion) throws IOException {
@@ -68,6 +78,10 @@ public final class PartidaGuardada {
     }
 
     public static void eliminar() throws IOException {
-        Files.deleteIfExists(ARCHIVO);
+        if (Files.isRegularFile(ARCHIVO)) {
+            Files.write(ARCHIVO, new byte[0]);
+        } else {
+            Files.createFile(ARCHIVO);
+        }
     }
 }

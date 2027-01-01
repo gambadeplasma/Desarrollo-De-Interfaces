@@ -3,6 +3,7 @@ package mansionzombiegrafica.ventanas;
 import java.awt.Frame;
 import mansionzombiegrafica.clases.Dificultad;
 import mansionzombiegrafica.clases.Habitacion;
+import mansionzombiegrafica.clases.HistoricoPartidas;
 import mansionzombiegrafica.clases.PartidaGuardada;
 import mansionzombiegrafica.clases.Superviviente;
 
@@ -436,24 +437,53 @@ public class Partida extends javax.swing.JDialog {
 
     private void botonAvanzarActionPerformed(java.awt.event.ActionEvent evt) {
         if (habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()) {
-            finalizarPartida();
+            finalizarPartida(true, null);
         } else {
             habitacion.avanzarHabitacion();
             actualizarDatos();
         }
     }
 
-    public void finalizarPartida() {
+    public void finalizarPartida(boolean victoria) {
+        finalizarPartida(victoria, null);
+    }
+
+    public void finalizarPartida(boolean victoria, Combate combate) {
+        java.awt.Component parent = combate != null ? combate : rootPane;
         if (habitacion.isCargada()) {
             try {
                 PartidaGuardada.eliminar();
             } catch (java.io.IOException ex) {
                 logger.log(java.util.logging.Level.SEVERE, "No se pudo borrar el archivo de guardado", ex);
-                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                javax.swing.JOptionPane.showMessageDialog(parent,
                         "No se ha podido borrar el archivo de guardado.", "Error al Borrar", 0);
             }
         }
+        try {
+            HistoricoPartidas.registrar(victoria, habitacion);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo guardar el resultado en el histórico", ex);
+            javax.swing.JOptionPane.showMessageDialog(parent,
+                    "No se ha podido guardar el resultado en el histórico.", "Error Histórico", 0);
+        }
+        javax.swing.JOptionPane.showMessageDialog(parent,
+                victoria ? "¡Enhorabuena! Has escapado de la mansión."
+                        : "¡Has muerto! Prueba suerte la próxima vez...",
+                victoria ? "Victoria" : "Derrota",
+                victoria ? javax.swing.JOptionPane.INFORMATION_MESSAGE
+                        : javax.swing.JOptionPane.WARNING_MESSAGE);
+        if (combate != null) {
+            combate.dispose();
+        }
         dispose();
+        java.awt.Window owner = getOwner();
+        java.awt.Frame menu = owner instanceof java.awt.Frame frame ? frame : null;
+        if (menu == null || !menu.isDisplayable()) {
+            new VentanaPrincipal().setVisible(true);
+        } else {
+            menu.setVisible(true);
+            menu.toFront();
+        }
     }
 
     public static void main(String args[]) {
