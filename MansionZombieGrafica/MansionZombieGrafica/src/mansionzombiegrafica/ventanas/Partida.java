@@ -3,6 +3,7 @@ package mansionzombiegrafica.ventanas;
 import java.awt.Frame;
 import mansionzombiegrafica.clases.Dificultad;
 import mansionzombiegrafica.clases.Habitacion;
+import mansionzombiegrafica.clases.PartidaGuardada;
 import mansionzombiegrafica.clases.Superviviente;
 
 public class Partida extends javax.swing.JDialog {
@@ -22,6 +23,7 @@ public class Partida extends javax.swing.JDialog {
         ponerLabelsBlancos(this);
         FondoImagen.aplicar(panelFondoPartida, "/mansionzombiegrafica/imagenes/habitacion.png",
                 java.awt.BorderLayout.CENTER);
+        botonGuardar.addActionListener(this::botonGuardarActionPerformed);
         botonBuscar.addActionListener(this::botonBuscarActionPerformed);
         botonAvanzar.addActionListener(this::botonAvanzarActionPerformed);
         actualizarDatos();
@@ -44,6 +46,7 @@ public class Partida extends javax.swing.JDialog {
         botonAvanzar.setEnabled(salaDespejada);
         botonAvanzar.setText(salaDespejada && habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()
                 ? "Escapar" : "Avanzar");
+        botonGuardar.setEnabled(habitacion.estaEnCurso());
     }
 
     private static void ponerLabelsBlancos(java.awt.Container contenedor) {
@@ -409,13 +412,48 @@ public class Partida extends javax.swing.JDialog {
         actualizarDatos();
     }
 
+    private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {
+        if (PartidaGuardada.existeArchivo() && !habitacion.isCargada()) {
+            int respuesta = javax.swing.JOptionPane.showConfirmDialog(rootPane,
+                    "Guardar esta partida sobrescribirá la partida guardada anterior. ¿Deseas continuar?",
+                    "Sobrescribir partida guardada",
+                    javax.swing.JOptionPane.YES_NO_OPTION,
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            if (respuesta != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        try {
+            PartidaGuardada.guardar(habitacion);
+            javax.swing.JOptionPane.showMessageDialog(rootPane, "Partida guardada.",
+                    "Partida Guardada", 1);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo guardar la partida", ex);
+            javax.swing.JOptionPane.showMessageDialog(rootPane,
+                    "No se ha podido guardar la partida.", "Error Guardado", 0);
+        }
+    }
+
     private void botonAvanzarActionPerformed(java.awt.event.ActionEvent evt) {
         if (habitacion.getNumHabitacion() == habitacion.getMaxHabitaciones()) {
-            dispose();
+            finalizarPartida();
         } else {
             habitacion.avanzarHabitacion();
             actualizarDatos();
         }
+    }
+
+    public void finalizarPartida() {
+        if (habitacion.isCargada()) {
+            try {
+                PartidaGuardada.eliminar();
+            } catch (java.io.IOException ex) {
+                logger.log(java.util.logging.Level.SEVERE, "No se pudo borrar el archivo de guardado", ex);
+                javax.swing.JOptionPane.showMessageDialog(rootPane,
+                        "No se ha podido borrar el archivo de guardado.", "Error al Borrar", 0);
+            }
+        }
+        dispose();
     }
 
     public static void main(String args[]) {

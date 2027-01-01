@@ -7,6 +7,7 @@ import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import mansionzombiegrafica.clases.Dificultad;
 import mansionzombiegrafica.clases.Habitacion;
+import mansionzombiegrafica.clases.PartidaGuardada;
 /**
  *
  * @author Alumno Mañana
@@ -104,7 +105,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_botonJugarActionPerformed
 
     private void botonCargarPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCargarPartidaActionPerformed
-        JOptionPane.showMessageDialog(rootPane, "No existe ningún archivo de guardado.", "Aviso Carga", 1);
+        if (!PartidaGuardada.existeArchivo()) {
+            JOptionPane.showMessageDialog(rootPane, "No existe ningún archivo de guardado.", "Aviso Carga", 1);
+            return;
+        }
+        try {
+            Habitacion habitacion = PartidaGuardada.cargar();
+            new Partida(this, true, habitacion).setVisible(true);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo cargar la partida", ex);
+            JOptionPane.showMessageDialog(rootPane, "No se ha podido cargar la partida.", "Error Carga", 0);
+        }
     }//GEN-LAST:event_botonCargarPartidaActionPerformed
 
     /**

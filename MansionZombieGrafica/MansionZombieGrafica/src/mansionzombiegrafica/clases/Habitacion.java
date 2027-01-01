@@ -16,16 +16,19 @@ public class Habitacion {
     }
 
     private final Random random = new Random();
+    private final Dificultad dificultad;
     private int maxHabitaciones = 0;
     private int numHabitacion;
     private int intentosBusqueda;
     private int numZombies;
     private Zombie zombie;
     private final Superviviente superviviente;
+    private boolean cargada;
 
 
     public Habitacion(Dificultad dificultad) {
-                 
+        this.dificultad = dificultad;
+
         switch (dificultad) {
             case FACIL -> maxHabitaciones = 5;
             case MEDIO -> maxHabitaciones = 7;
@@ -39,6 +42,20 @@ public class Habitacion {
         this.zombie = new Zombie(numHabitacion);
         this.superviviente = new Superviviente();        
         
+    }
+
+    public Habitacion(Dificultad dificultad, int numHabitacion, int intentosBusqueda,
+                      int numZombies, int ptsVida, int armas, boolean botiquin, int protecciones) {
+        this(dificultad);
+        this.cargada = true;
+        this.numHabitacion = numHabitacion;
+        this.intentosBusqueda = intentosBusqueda;
+        this.numZombies = numZombies;
+        this.zombie = new Zombie(numHabitacion);
+        this.superviviente.setPtsVida(ptsVida);
+        this.superviviente.setArmas(armas);
+        this.superviviente.setBotiquin(botiquin);
+        this.superviviente.setProtecciones(protecciones);
     }
 
     private Zombie nuevoZombie() {
@@ -110,7 +127,7 @@ public class Habitacion {
 
         if (zombie.getPtsVida() > 0) {
 
-            int ataqueZombie = zombie.atacar();
+            int ataqueZombie = Math.max(zombie.atacar() - superviviente.getProtecciones(), 0);
             superviviente.setPtsVida(Math.max(superviviente.getPtsVida() - ataqueZombie, 0));
             texto.append("> El zombie ataca con valor ").append(ataqueZombie).append(".\n");
 
@@ -168,5 +185,19 @@ public class Habitacion {
 
     public int getMaxHabitaciones() {
         return maxHabitaciones;
+    }
+
+    public Dificultad getDificultad() {
+        return dificultad;
+    }
+
+    public boolean isCargada() {
+        return cargada;
+    }
+
+    public boolean estaEnCurso() {
+        boolean noTerminada = numHabitacion < maxHabitaciones || numZombies > 0;
+        boolean combateValido = numZombies == 0 || (zombie != null && zombie.getPtsVida() > 0);
+        return superviviente.getPtsVida() > 0 && noTerminada && combateValido;
     }
 }

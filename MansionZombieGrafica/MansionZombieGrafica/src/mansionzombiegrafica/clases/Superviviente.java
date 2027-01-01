@@ -50,4 +50,12 @@ public class Superviviente extends Personaje {
     public int getProtecciones() {
         return protecciones;
     }
+
+    public void setArmas(int armas) {
+        this.armas = armas;
+    }
+
+    public void setProtecciones(int protecciones) {
+        this.protecciones = protecciones;
+    }
 }

@@ -295,7 +295,7 @@ public class Combate extends javax.swing.JDialog {
         if (habitacion.getSuperviviente().getPtsVida() <= 0) {
             dispose();
             if (partida != null) {
-                partida.dispose();
+                partida.finalizarPartida();
             }
         } else {
             habitacion.siguienteZombie();
